@@ -1,0 +1,44 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`format fixtures formats loops 1`] = `
+"class Calc {
+  int x = 0;
+
+  void Add(int y) {
+    for (int i = 0; i < y; ++i) {
+      x += i;
+    }
+  }
+}
+"
+`;
+
+exports[`format fixtures formats unreal-pawn 1`] = `
+"UCLASS(BlueprintType)
+class APawnCharacter : AActor
+{
+  UPROPERTY(EditAnywhere, Category = "Combat")
+  float Health = 100.0;
+
+  UPROPERTY()
+  int Lives = 3;
+
+  UFUNCTION(BlueprintCallable)
+  void TakeDamage(float Amount)
+  {
+    Health -= Amount;
+    if (Health <= 0.0)
+    {
+      OnDeath();
+    }
+  }
+
+  void OnDeath()
+  {
+    Lives -= 1;
+  }
+}
+
+default APawnCharacter.Health = 100.0;
+"
+`;
